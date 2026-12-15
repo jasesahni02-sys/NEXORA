@@ -87,3 +87,10 @@ NEXORA/
 `nexora.html` is a single-file version of NEXORA. Open it directly in a
 browser to see the interface without running Python. Its images are
 optimised for the web so the file loads quickly.
+
+## Future work
+
+- Login and multi-user support, so each person has their own workspace.
+- Cloud sync for wardrobe photos and belongings history.
+- Better image detection, beyond filename keywords and dominant colour.
+- Mobile-friendly reminders for events, packing and put-back items.
