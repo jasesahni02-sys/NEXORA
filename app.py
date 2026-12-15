@@ -766,7 +766,10 @@ def assistant():
     message = str(payload.get("message", "")).strip().lower()
     if not message:
         return jsonify(reply="Type a question and I will help you plan it.")
-    if any(w in message for w in ["lost", "can't find", "cannot find", "missing"]):
+    if message in ("hi", "hello", "hey", "hii", "namaste") or message.startswith(("hi ", "hello ", "hey ")):
+        reply = ("Hello! I can help with your wardrobe and Quick Scan, finding belongings, "
+                 "events, travel packing, shopping and daily tasks. What would you like to do?")
+    elif any(w in message for w in ["lost", "can't find", "cannot find", "missing"]):
         reply = ("Don't panic — open Belongings Finder and use Lost Mode. Tell it what you lost, "
                  "when you last used it and what you were doing, and it will rank the top 3 places "
                  "to check first, with a step-by-step search checklist.")
