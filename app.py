@@ -644,6 +644,11 @@ OUTFIT_IDEAS = {
         "pieces": ["Breathable T-shirt or soft shirt", "Comfortable trousers", "Supportive sneakers", "Light jacket and hands-free bag"],
         "tip": "Choose easy layers and keep travel documents, phone and charger in an accessible pocket.",
         "img": "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=1000&q=85"},
+    "Date night": {"title": "Relaxed date-night look",
+        "pieces": ["Clean shirt or elegant top", "Well-fitted trousers or jeans",
+                   "Polished shoes or heels", "One simple accessory, nothing loud"],
+        "tip": "Comfort first: pick pieces you can sit, walk and eat in easily. One accent colour is enough.",
+        "img": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1000&q=85"},
     "Outdoor party": {"title": "Easy outdoor party look",
         "pieces": ["Breathable shirt or top", "Comfortable chinos, jeans or a relaxed outfit", "Walkable shoes", "Sunglasses and a light layer"],
         "tip": "Check the weather first. Choose shoes that work on grass or uneven ground, and bring a light layer for later.",
@@ -657,6 +662,7 @@ OUTFIT_SLOTS = {
     "Formal meeting": [("Top", ["Tops"]), ("Outerwear", ["Outerwear"]), ("Bottoms", ["Bottoms"]), ("Shoes", ["Shoes"])],
     "Travel day": [("Top", ["Tops"]), ("Bottoms", ["Bottoms"]), ("Shoes", ["Shoes"]), ("Bag", ["Bags", "Accessories"])],
     "Outdoor party": [("Top", ["Tops"]), ("Bottoms", ["Bottoms"]), ("Shoes", ["Shoes"]), ("Accessory", ["Accessories", "Outerwear"])],
+    "Date night": [("Top", ["Tops", "Dresses"]), ("Bottoms", ["Bottoms"]), ("Shoes", ["Shoes"]), ("Accessory", ["Accessories", "Bags"])],
 }
 COLOUR_MOODS = {
     "Neutral tones": {"Neutral", "White", "Black", "Grey"},
