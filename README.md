@@ -1,0 +1,70 @@
+# NEXORA — Your Intelligent Life Management System
+
+NEXORA is a Flask web app — a personal life OS that brings your wardrobe,
+outfits, belongings, events, travel, shopping and daily tasks into one dashboard.
+
+Everything you add is saved in a SQLite database (`nexora.db`, created
+automatically on first run), so your data is still there after you restart
+the app.
+
+## Team
+
+- **Jase Sahni** (2610994009)
+- **Saksham Verma** (2610994019)
+
+Problem Solving using Python Programming (26CSE1103)
+
+## Features
+
+- **Dashboard** — live counts of wardrobe items, belongings, open tasks and
+  upcoming events, from `/api/stats`.
+- **My Wardrobe + Quick Scan** — add clothes one at a time, or drop many
+  photos at once. Quick Scan suggests a name, category and colour for each
+  photo, shows a batch-review grid, and saves the whole batch in one click.
+  One photo = one item.
+- **Style Studio** — builds outfits for different occasions from your own
+  saved wardrobe items, preferring your chosen colour mood.
+- **Smart Belongings Finder** — one-tap "Just put it down" logging, a
+  "Where is my ___?" predictor showing the top 3 likely places with a
+  confidence %, Lost Mode with a search checklist, put-back reminders and a
+  last-seen timeline.
+- **Events + Smart Event Builder**, **Travel & Packing** (packing list depends
+  on trip length and type), **Shopping List**, **Daily Planner** and
+  **Home Manager** (grocery stock, maintenance and renewal lists).
+- **NEXORA Assistant** — keyword-based help inside the app.
+
+## How to run
+
+1. Install Python 3.10 or newer.
+2. Install the dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the app:
+
+   ```bash
+   python app.py
+   ```
+
+4. Open the local address shown in the terminal in your browser.
+
+## Tech used
+
+- Python + Flask (`app.py`)
+- SQLite for persistence
+- HTML, CSS and JavaScript (`templates/`, `static/`)
+- Pillow for dominant-colour detection from photos
+
+## Honest limits
+
+- Auto-detection uses filename keywords + dominant colour, not full AI vision.
+  The batch-review screen exists so you can correct any wrong tag.
+- Smart Finder percentages depend on your logging history, so they change as
+  you log more items.
+- Photos are stored locally in `static/uploads/`; there is no cloud sync,
+  login or multi-user support yet.
+- Demo wardrobe images are stock photos until you replace them with your own.
+- The Shopping List is session-only; the other modules are backed by SQLite.
+- The assistant uses keyword routing, not ChatGPT.
