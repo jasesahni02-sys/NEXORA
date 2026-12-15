@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEXORA | Your Intelligent Life Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">N</div><div><b>NEXORA</b><small>PERSONAL LIFE OS</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
+      <button class="nav-item" data-page="wardrobe"><span>▦</span> My Wardrobe <em>120+</em></button>
+      <button class="nav-item" data-page="style"><span>✳</span> Style Studio</button>
+      <button class="nav-item" data-page="belongings"><span>⌕</span> Belongings Finder</button>
+      <div class="nav-divider"></div>
+      <div class="workspace-label">LIFE MANAGEMENT</div>
+      <button class="nav-item" data-page="events"><span>▣</span> Events & Occasions</button>
+      <button class="nav-item" data-page="travel"><span>✈</span> Travel & Packing</button>
+      <button class="nav-item" data-page="shopping"><span>♡</span> Shopping List</button>
+      <button class="nav-item" data-page="planner"><span>☷</span> Daily Planner</button>
+      <button class="nav-item" data-page="home"><span>⌂</span> Home Manager</button>
+      <div class="nav-divider"></div>
+      <div class="workspace-label">YOUR INTELLIGENCE</div>
+      <button class="nav-item" data-page="assistant"><span>✧</span> NEXORA Assistant <i class="online-dot"></i></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="profile"><div class="avatar">JS</div><div><b>Your Workspace</b><small>Personal account</small></div><span>⌄</span></div>
+      <small class="build-label">NEXORA v2 · SAVED TO DATABASE</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+      <div class="top-actions"><button class="icon-button" title="Notifications">♧<i></i></button><div class="top-avatar">JS</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row"><div><div class="eyebrow">MONDAY, 23 NOVEMBER 2026</div><h1>Your life, <span>in sync.</span></h1><p class="muted">One organised space for your wardrobe, plans and everyday essentials.</p></div><button class="primary-btn" data-go="assistant">✧ Ask NEXORA</button></div>
+      <div class="hero-panel">
+        <div class="hero-copy"><div class="hero-kicker">YOUR PERSONAL LIFE OS</div><h2>Make room for<br>what matters.</h2><p>Bring your wardrobe, plans, belongings and everyday routines together.</p><button class="light-btn" data-go="wardrobe">Explore your wardrobe <span>→</span></button></div>
+        <div class="hero-art"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-chip chip-one">✦ Style, simplified</div><div class="hero-chip chip-two">◷ Plans in one place</div><div class="hero-glass">N<span>✧</span></div></div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon lavender">▦</div><div class="stat-label">Wardrobe items</div><strong id="statWardrobe">120+</strong><small>Ready to organise</small></div>
+        <div class="stat-card"><div class="stat-icon peach">▣</div><div class="stat-label">Upcoming events</div><strong id="statEvents">03</strong><small>Across your calendar</small></div>
+        <div class="stat-card"><div class="stat-icon mint">☷</div><div class="stat-label">Open tasks</div><strong id="statTasks">08</strong><small>Keep your day moving</small></div>
+        <div class="stat-card"><div class="stat-icon blue">♡</div><div class="stat-label">Belongings tracked</div><strong id="statBelongings">12</strong><small>Your personal collection</small></div>
+      </div>
+      <div class="section-heading"><div><h3>Quick access</h3><p class="muted">Jump into the things you use most.</p></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="style"><span class="quick-symbol lavender">✳</span><b>Build an outfit</b><small>Find a look for any occasion</small><span class="arrow">↗</span></button>
+        <button class="quick-card" data-go="belongings"><span class="quick-symbol peach">⌕</span><b>Find something</b><small>Search your saved locations</small><span class="arrow">↗</span></button>
+        <button class="quick-card" data-go="events"><span class="quick-symbol mint">▣</span><b>Plan an occasion</b><small>Events and preparation lists</small><span class="arrow">↗</span></button>
+        <button class="quick-card" data-go="planner"><span class="quick-symbol blue">☷</span><b>Organise my day</b><small>Tasks, dates and priorities</small><span class="arrow">↗</span></button>
+      </div>
+      <div class="lower-grid">
+        <div class="panel" id="dashboardComingUp"><div class="panel-heading"><div><h3>Coming up</h3><p class="muted">Your next few plans</p></div><button class="text-btn" data-go="events">View calendar →</button></div>
+          <div class="event-line"><div class="date-tile"><b>28</b><small>NOV</small></div><div><b>Family celebration</b><small>Saturday · 7:00 PM</small></div><span class="tag lilac-tag">Personal</span></div>
+          <div class="event-line"><div class="date-tile"><b>02</b><small>DEC</small></div><div><b>Project milestone</b><small>Wednesday · Due date</small></div><span class="tag blue-tag">Study</span></div>
+        </div>
+        <div class="panel assistant-mini"><div class="assistant-icon">✧</div><div><h3>Meet your assistant</h3><p class="muted">Ask NEXORA to find, plan, organise or suggest.</p><button class="text-btn" data-go="assistant">Start a conversation →</button></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-wardrobe">
+      <div class="page-title-row"><div><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>My <span>Wardrobe.</span></h1><p class="muted">A visual home for every piece you own—from everyday basics to special-occasion accessories.</p></div><button class="primary-btn" id="addItemBtn">＋ Add wardrobe item</button></div>
+      <div class="wardrobe-banner"><div><b>Your collection, beautifully organised.</b><p>Browse by category, colour or occasion. The 12 starter items are illustrative examples — replace them with your own Quick Scan uploads.</p></div><div class="banner-count"><strong id="itemCount">12</strong><small>SAVED ITEMS</small></div></div>
+      <div class="panel scan-panel">
+        <div class="eyebrow">QUICK SCAN WARDROBE — NEW IN v2</div>
+        <h2>Scan your whole wardrobe at once.</h2>
+        <p class="muted">No more adding items one by one. Select many photos at once — one photo per item — and NEXORA auto-detects each item's category and colour. Review the batch, fix anything, then save them all in one click. Everything is saved to the database.</p>
+        <div class="scan-drop" id="scanDrop">
+          <div class="scan-drop-icon">▣</div>
+          <p><b>Drop photos here</b> or choose files below</p>
+          <p class="muted">JPG / PNG / WebP — as many as you like, in one go</p>
+          <div class="scan-buttons">
+            <label class="primary-btn scan-btn" for="scanFiles">＋ Choose photos</label>
+            <label class="light-btn scan-btn" for="scanCamera">📷 Take a photo</label>
+          </div>
+          <input type="file" id="scanFiles" accept="image/*" multiple hidden>
+          <input type="file" id="scanCamera" accept="image/*" capture="environment" hidden>
+        </div>
+        <div id="scanStatus" class="scan-status"></div>
+        <div id="scanReview" class="scan-review"></div>
+      </div>
+      <div class="toolbar"><div class="search-box">⌕ <input id="wardrobeSearch" placeholder="Search shirts, shoes, watches..."></div><select id="categoryFilter"><option value="all">All categories</option><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Dresses</option><option>Shoes</option><option>Bags</option><option>Accessories</option></select><select id="colourFilter"><option value="all">All colours</option><option>Neutral</option><option>White</option><option>Blue</option><option>Black</option><option>Brown</option><option>Green</option></select></div>
+      <div class="category-pills"><button class="pill active" data-filter="all">All items <span>12</span></button><button class="pill" data-filter="Tops">Tops</button><button class="pill" data-filter="Bottoms">Bottoms</button><button class="pill" data-filter="Outerwear">Outerwear</button><button class="pill" data-filter="Shoes">Shoes</button><button class="pill" data-filter="Bags">Bags</button><button class="pill" data-filter="Accessories">Accessories</button></div>
+      <div class="wardrobe-grid" id="wardrobeGrid"></div>
+      <p class="image-note">Starter items use Unsplash example photos. Your own Quick Scan uploads are saved in the database and shown here too.</p>
+    </section>
+
+    <section class="page" id="page-style">
+      <div class="eyebrow">OUTFIT RECOMMENDATIONS</div><h1>Style <span>Studio.</span></h1><p class="muted">Create complete looks from the items saved in your wardrobe.</p>
+      <div class="two-col"><div class="panel form-panel"><h3>Build your look</h3><label>What's the occasion?</label><select id="occasion"><option>Wedding / Celebration</option><option>Office</option><option>Casual outing</option><option>Formal meeting</option><option>Travel day</option><option>Outdoor party</option></select><label>Preferred style</label><select id="stylePreference"><option>Smart and polished</option><option>Traditional</option><option>Minimal</option><option>Relaxed casual</option></select><label>Colour mood</label><select id="colourMood"><option>Any coordinated palette</option><option>Neutral tones</option><option>Dark tones</option><option>Bright accents</option></select><label>Weather / setting</label><select id="styleSetting"><option>Comfortable indoor</option><option>Warm outdoor</option><option>Cool weather</option><option>Evening event</option></select><button class="primary-btn full" id="generateLook">✧ Generate complete outfit</button><p class="field-hint">Choose a few options. NEXORA will show outfit inspiration, a head-to-toe checklist and styling tips.</p></div><div class="panel style-preview"><div class="preview-glow">✧</div><h3>Your outfit, visualised.</h3><p class="muted">A visual outfit board with what to wear, how to combine it and finishing details.</p><div id="lookResult" class="look-result"><div class="empty-state">Your outfit board will appear here. Select an occasion and tap Generate.</div></div></div></div>
+    </section>
+
+    <section class="page" id="page-belongings">
+    <div class="panel smart-finder">
+      <div class="eyebrow">SMART FINDER — NEW IN v2</div>
+      <h2>Where is my ___?</h2>
+      <p class="muted">NEXORA learns where you usually keep things — from how often, how recently, and at what time of day you put them there. You don't have to remember to update the app: one tap when you put something down is enough.</p>
+      <div class="predict-row">
+        <div class="search-box big-search">⌕ <input id="predictInput" placeholder="e.g. charger, keys, watch..."></div>
+        <button class="primary-btn" id="predictBtn">✧ Predict</button>
+      </div>
+      <div id="predictResults" class="predict-results"></div>
+      <div class="smart-grid">
+        <div class="smart-col">
+          <h3>⚡ One-tap log — "Just put it down"</h3>
+          <p class="muted">Pick the item, tap where you left it. 2 seconds, no typing.</p>
+          <select id="quickLogItem"></select>
+          <div class="place-chips" id="quickLogChips"></div>
+          <div class="inline-fields"><input id="quickLogPlace" placeholder="Or type a place, e.g. Bedroom · Bedside table"><input id="quickLogContext" placeholder="Context (optional): put down / taken out"></div>
+          <button class="primary-btn small-btn" id="quickLogBtn">✓ Log this place</button>
+          <p id="quickLogStatus" class="field-hint"></p>
+          <h3 style="margin-top:22px">⏰ Put-back reminders</h3>
+          <div id="remindersList"><p class="muted">Nothing is out right now.</p></div>
+        </div>
+        <div class="smart-col">
+          <h3>🔍 Lost Mode</h3>
+          <p class="muted">Can't find something? Answer 3 quick questions and get the top 3 places to check first.</p>
+          <label>What did you lose?</label><input id="lostName" placeholder="e.g. charger">
+          <label>When did you last use it?</label><input id="lostWhen" placeholder="e.g. last night, this morning">
+          <label>Where did you last use it / what were you doing?</label><input id="lostWhere" placeholder="e.g. studying at my desk">
+          <button class="primary-btn full" id="lostBtn">🔍 Find it — check these places first</button>
+          <div id="lostResults" class="lost-results"></div>
+        </div>
+      </div>
+      <h3 style="margin-top:22px">🕘 Last-seen timeline</h3>
+      <div id="timelineList" class="timeline-list"></div>
+    </div>
+<div class="eyebrow">SAVED LOCATIONS</div><h1>Belongings <span>Finder.</span></h1><p class="muted">Remember where you stored everyday essentials.</p><div class="panel finder-panel"><div class="search-box big-search">⌕ <input id="belongingSearch" placeholder="Try searching for charger, documents, watch..."></div><div class="finder-actions"><button class="pill active" data-belonging-filter="all">All items</button><button class="pill" data-belonging-filter="Bedroom">Bedroom</button><button class="pill" data-belonging-filter="Study room">Study room</button><button class="pill" data-belonging-filter="Home office">Home office</button></div><div id="belongingResults" class="belonging-results"></div><div class="add-location-form"><h3>Save a new item location</h3><div class="inline-fields"><input id="belongingName" placeholder="Item name e.g. headphones"><input id="belongingPlace" placeholder="Where did you keep it?"></div><button class="primary-btn small-btn" id="saveBelonging">＋ Save location</button><p class="field-hint">Saved to the database — entries survive a restart and feed the Smart Finder predictions.</p></div></div></section>
+
+    <section class="page" id="page-events"><div class="eyebrow">DATES THAT MATTER</div><h1>Events & <span>Occasions.</span></h1><p class="muted">Keep important moments and all the preparation in one place.</p><div class="panel"><div class="panel-heading"><h3>Your event timeline</h3><button class="primary-btn small-btn" id="addEvent">＋ Add event</button></div><div id="eventList"><div class="event-line"><div class="date-tile"><b>28</b><small>NOV</small></div><div><b>Family celebration</b><small>Saturday · 7:00 PM · Demo event</small></div><span class="tag lilac-tag">Personal</span></div><div class="event-line"><div class="date-tile"><b>02</b><small>DEC</small></div><div><b>Project milestone</b><small>Wednesday · Deadline · Demo event</small></div><span class="tag blue-tag">Study</span></div></div></div><div class="panel party-planner"><div class="eyebrow">SMART EVENT BUILDER</div><h2>Plan an outdoor party.</h2><p class="muted">Enter the basics once. NEXORA creates a practical plan, guest tracker, shopping list and event-day timeline.</p><div class="party-fields"><div><label>Party date</label><input type="date" id="partyDate"></div><div><label>Start time</label><input type="time" id="partyTime" value="17:00"></div><div><label>Guest count</label><input type="number" min="1" max="500" id="guestCount" value="15"></div><div><label>Location</label><input id="partyLocation" placeholder="Garden, terrace, park..."></div><div><label>Budget</label><input id="partyBudget" type="number" min="0" placeholder="Optional amount"></div><div><label>Theme / vibe</label><select id="partyTheme"><option>Relaxed garden evening</option><option>Birthday celebration</option><option>Casual picnic</option><option>Festive get-together</option></select></div></div><label>Food preferences or notes</label><input id="partyFood" placeholder="e.g. vegetarian options, snacks, cake"><button class="primary-btn" id="buildPartyPlan">✧ Build my complete party plan</button><div id="partyPlanOutput" class="party-output"><div class="empty-state">Your personalised checklist and schedule will appear here.</div></div></div></section>
+
+    <section class="page" id="page-travel"><div class="eyebrow">GET READY TO GO</div><h1>Travel & <span>Packing.</span></h1><p class="muted">Plan a trip and build a checklist you can actually use.</p><div class="panel form-panel narrow"><label>Destination</label><input id="tripDestination" placeholder="e.g. Jaipur"><label>Departure date</label><input type="date" id="tripDepart"><label>Return date</label><input type="date" id="tripReturn"><label>Trip type</label><select id="tripType"><option>Leisure</option><option>Work</option><option>Family visit</option><option>Adventure</option></select><button class="primary-btn full" id="createTrip">Create packing checklist</button><div id="packingList"></div></div></section>
+
+    <section class="page" id="page-shopping"><div class="eyebrow">WISHLIST & BUDGET</div><h1>Shopping <span>List.</span></h1><p class="muted">Keep track of what you need, what you want and your planned budget.</p><div class="panel form-panel narrow"><div class="panel-heading"><h3>Shopping wishlist</h3><span class="tag lilac-tag">Demo list</span></div><div class="event-line"><div class="stat-icon lavender">♡</div><div><b>Everyday sneakers</b><small>Footwear · Budget to be added</small></div><span class="tag blue-tag">Planned</span></div><div class="event-line"><div class="stat-icon peach">♡</div><div><b>Classic watch</b><small>Accessory · Budget to be added</small></div><span class="tag lilac-tag">Wishlist</span></div><input id="shoppingInput" placeholder="Add an item to your wishlist"><button class="primary-btn full" id="addShopping">＋ Add to wishlist</button><div id="shoppingItems"></div></div></section>
+
+    <section class="page" id="page-planner"><div class="eyebrow">MAKE TODAY COUNT</div><h1>Daily <span>Planner.</span></h1><p class="muted">A clear view of your tasks, priorities and upcoming deadlines.</p><div class="panel form-panel narrow"><div class="panel-heading"><h3>My task list</h3><span class="tag blue-tag">Today</span></div><div id="taskList"><label class="task"><input type="checkbox"> Review project requirements <small>Today · High priority</small></label><label class="task"><input type="checkbox"> Complete Python practice <small>Today · Medium priority</small></label><label class="task"><input type="checkbox"> Organise wardrobe categories <small>This week · Normal</small></label></div><input id="taskInput" placeholder="Add a task or assignment"><button class="primary-btn full" id="addTask">＋ Add task</button></div></section>
+
+    <section class="page" id="page-home"><div class="eyebrow">EVERYDAY ESSENTIALS</div><h1>Home <span>Manager.</span></h1><p class="muted">Keep household stock and recurring maintenance details organised.</p><div class="two-col">
+      <div class="panel form-panel"><h3>🛒 Grocery stock</h3><p class="muted">What is running low at home — saved to the database.</p><div id="homeGrocery"></div><div class="inline-fields"><input id="homeGroceryName" placeholder="Item, e.g. Milk"><input id="homeGroceryDetail" placeholder="Detail, e.g. Low — buy 1 litre"></div><button class="primary-btn full" id="addGrocery">＋ Add grocery item</button></div>
+      <div class="panel form-panel"><h3>🔧 Maintenance</h3><p class="muted">Appliance and home service dates.</p><div id="homeMaintenance"></div><div class="inline-fields"><input id="homeMaintName" placeholder="Job, e.g. AC service"><input type="date" id="homeMaintDate"></div><button class="primary-btn full" id="addMaintenance">＋ Add maintenance job</button></div>
+    </div>
+    <div class="panel form-panel narrow" style="margin-top:16px"><h3>◷ Renewal dates</h3><p class="muted">Documents, bills and subscriptions — with due dates.</p><div id="homeRenewal"></div><div class="inline-fields"><input id="homeRenewalName" placeholder="What renews, e.g. Wi-Fi bill"><input type="date" id="homeRenewalDate"></div><button class="primary-btn full" id="addRenewal">＋ Add renewal</button><p class="field-hint">Tick an item when it is done / bought. Everything here is saved in SQLite and survives a restart.</p></div></section>
+
+    <section class="page" id="page-assistant"><div class="eyebrow">YOUR CENTRAL HELPER</div><h1>Ask <span>NEXORA.</span></h1><p class="muted">One place to search, plan and connect your personal workspace.</p><div class="chat-panel"><div class="chat-head"><div class="assistant-icon">✧</div><div><b>NEXORA Assistant</b><small><i class="online-dot"></i> Starter assistant · Python rules</small></div></div><div class="chat-messages" id="chatMessages"><div class="bot-message">Hello! I'm your NEXORA assistant. I can guide you around your wardrobe, outfit planning, belongings, events, travel and daily tasks. What would you like to do?</div></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask NEXORA something..." autocomplete="off"><button type="button" id="voiceBtn" class="voice-btn" aria-label="Speak to NEXORA" title="Speak to NEXORA">🎙</button><button class="primary-btn">Send ↑</button></form><p id="voiceStatus" class="voice-status" aria-live="polite">Tap the microphone to dictate your message.</p><div class="suggestions"><button>Plan an outdoor party</button><button>Plan an outfit for a wedding</button><button>Where did I save my charger?</button><button>Help me plan my day</button></div></div></section>
+
+    <footer>© 2026 NEXORA · Your Intelligent Life Management System <span>v2 — saved to database</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="detailModal"><div class="modal detail-modal"><button class="modal-close" id="closeDetail">×</button><div id="detailContent"></div></div></div>
+<div class="modal-backdrop" id="itemModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">ADD TO YOUR COLLECTION</div><h2>Add wardrobe item</h2><p class="muted">Saved straight to the database. For many items at once, use Quick Scan Wardrobe above.</p><form id="itemForm"><label>Item name</label><input id="newName" required placeholder="e.g. Navy blue shirt"><label>Category</label><select id="newCategory"><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Dresses</option><option>Shoes</option><option>Bags</option><option>Accessories</option></select><label>Colour</label><input id="newColour" placeholder="e.g. Navy"><button class="primary-btn full">Add item</button></form></div></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
