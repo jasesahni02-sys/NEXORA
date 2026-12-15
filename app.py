@@ -162,14 +162,15 @@ def now_iso():
 
 # ------------------------------------------------- auto-tagging ----
 CATEGORY_KEYWORDS = [
-    (("tshirt", "t-shirt", "tee", "shirt", "kurta", "top", "blouse"), "Tops"),
-    (("jeans", "denim", "trouser", "pants", "shorts", "skirt", "legging"), "Bottoms"),
+    (("tshirt", "t-shirt", "tee", "shirt", "kurta", "kurti", "top", "blouse"), "Tops"),
+    (("jeans", "denim", "trouser", "pants", "shorts", "skirt", "legging",
+      "jogger", "trackpant", "cargo"), "Bottoms"),
     (("blazer", "jacket", "coat", "hoodie", "sweater", "sweatshirt"), "Outerwear"),
     (("dress", "gown", "saree", "lehenga", "salwar"), "Dresses"),
     (("shoe", "sneaker", "sandal", "boot", "heel", "loafer", "slipper"), "Shoes"),
     (("bag", "handbag", "purse", "backpack", "wallet"), "Bags"),
     (("watch", "sunglass", "belt", "jewellery", "jewelry", "necklace", "ring",
-      "cap", "hat", "scarf"), "Accessories"),
+      "cap", "hat", "scarf", "dupatta", "stole"), "Accessories"),
 ]
 # (label, R, G, B)
 COLOUR_PALETTE = [
