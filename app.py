@@ -288,8 +288,10 @@ def add_wardrobe_item():
 @app.delete("/api/wardrobe/<int:item_id>")
 def delete_wardrobe_item(item_id):
     db = get_db()
-    db.execute("DELETE FROM wardrobe_items WHERE id=?", (item_id,))
+    cur = db.execute("DELETE FROM wardrobe_items WHERE id=?", (item_id,))
     db.commit()
+    if cur.rowcount == 0:
+        return jsonify(error="Wardrobe item not found"), 404
     return jsonify(deleted=item_id)
 
 @app.post("/api/wardrobe/bulk-upload")
