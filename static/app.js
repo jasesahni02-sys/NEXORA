@@ -1,3 +1,10 @@
+/*
+ * NEXORA front-end logic.
+ * Loads wardrobe, belongings, events and tasks from the Flask API,
+ * renders each module, and handles clicks without reloading the page.
+ */
+'use strict';
+
 let imageSet = [];
 async function loadWardrobe(){
   try{ const r = await fetch('/api/wardrobe'); if(r.ok){ imageSet = await r.json(); renderWardrobe(); } }
