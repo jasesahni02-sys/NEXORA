@@ -175,7 +175,8 @@ CATEGORY_KEYWORDS = [
 COLOUR_PALETTE = [
     ("White", 245, 245, 245), ("Black", 35, 35, 35), ("Blue", 70, 95, 165),
     ("Brown", 135, 88, 52), ("Neutral", 178, 168, 148), ("Green", 75, 125, 82),
-    ("Red", 175, 62, 62), ("Grey", 140, 140, 140),
+    ("Red", 175, 62, 62), ("Grey", 140, 140, 140), ("Pink", 232, 160, 180),
+    ("Yellow", 235, 200, 80), ("Orange", 225, 130, 55), ("Purple", 130, 95, 165),
 ]
 
 def detect_category(filename):
