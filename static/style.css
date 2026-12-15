@@ -155,3 +155,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* Text selection and print polish */
 ::selection{background:#d9d1f7;color:#2c2850}
 @media print{.sidebar,.topbar,.primary-btn{display:none!important}.main{margin-left:0;width:100%;padding:0}.page{display:block!important}}
+
+/* Slim scrollbar for chat and lists */
+.chat-messages::-webkit-scrollbar{width:6px}
+.chat-messages::-webkit-scrollbar-thumb{background:#cfc8ee;border-radius:6px}
