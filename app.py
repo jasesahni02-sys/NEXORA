@@ -541,7 +541,11 @@ def lost_mode():
 @app.get("/api/belongings/timeline")
 def belonging_timeline():
     db = get_db()
-    limit = int(request.args.get("limit", 20))
+    try:
+        limit = int(request.args.get("limit", 20))
+    except (TypeError, ValueError):
+        limit = 20
+    limit = max(1, min(limit, 100))
     rows = db.execute(
         "SELECT l.logged_at, l.place, l.room, l.context, b.name "
         "FROM belonging_logs l JOIN belongings b ON b.id=l.belonging_id "
