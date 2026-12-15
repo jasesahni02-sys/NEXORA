@@ -229,6 +229,11 @@ def home():
 def uploaded_file(filename):
     return send_from_directory(UPLOAD_DIR, filename)
 
+@app.get("/health")
+def health():
+    """Simple health check: confirms the Flask app is running."""
+    return jsonify({"status": "ok", "app": "NEXORA"})
+
 @app.get("/api/stats")
 def stats():
     db = get_db()
