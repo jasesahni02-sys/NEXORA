@@ -740,6 +740,7 @@ def delete_home(item_id):
 # ---------------------------------------------------------- assistant ----
 @app.post("/api/assistant")
 def assistant():
+    """Keyword-based assistant: match words to a module and reply. Not AI."""
     payload = request.get_json(silent=True) or {}
     message = str(payload.get("message", "")).strip().lower()
     if not message:
