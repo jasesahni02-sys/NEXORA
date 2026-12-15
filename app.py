@@ -175,6 +175,7 @@ COLOUR_PALETTE = [
 ]
 
 def detect_category(filename):
+    """Guess clothing category from keywords in the photo filename."""
     low = filename.lower()
     # Outerwear first: "denim jacket" is a jacket, not jeans/trousers.
     if any(k in low for k in ("blazer", "jacket", "coat", "hoodie", "sweater", "sweatshirt")):
@@ -185,6 +186,7 @@ def detect_category(filename):
     return "Tops", 0.40  # default guess, low confidence — user corrects in review
 
 def detect_colour(image_path):
+    """Find the dominant colour of a photo using Pillow."""
     """Dominant colour via Pillow: downscale, average pixels, nearest palette colour."""
     try:
         from PIL import Image
@@ -207,6 +209,7 @@ def detect_colour(image_path):
         return "Neutral", 0.40, None
 
 def auto_tag(filename, saved_path):
+    """Combine category and colour guesses for Quick Scan review."""
     category, cat_conf = detect_category(filename)
     colour, col_conf, _rgb = detect_colour(saved_path)
     confidence = round((cat_conf + col_conf) / 2, 2)
