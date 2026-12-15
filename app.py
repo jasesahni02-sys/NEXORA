@@ -186,7 +186,6 @@ def detect_category(filename):
     return "Tops", 0.40  # default guess, low confidence — user corrects in review
 
 def detect_colour(image_path):
-    """Find the dominant colour of a photo using Pillow."""
     """Dominant colour via Pillow: downscale, average pixels, nearest palette colour."""
     try:
         from PIL import Image
