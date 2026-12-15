@@ -130,10 +130,13 @@ def seed(db):
                 "INSERT INTO belonging_logs (belonging_id, place, room, logged_at, context)"
                 " VALUES (?,?,?,?,?)", (cur.lastrowid, place, room, now, "Seeded example"))
     if db.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0:
+        today = datetime.now().date()
         db.executemany(
             "INSERT INTO events (title, event_date, details, tag, created_at) VALUES (?,?,?,?,?)",
-            [("Family celebration", "2026-11-28", "Saturday · 7:00 PM", "Personal", now),
-             ("Project milestone", "2026-12-02", "Wednesday · Due date", "Study", now)])
+            [("Family celebration", (today + timedelta(days=7)).isoformat(),
+              "7:00 PM", "Personal", now),
+             ("Project milestone", (today + timedelta(days=3)).isoformat(),
+              "Due date", "Study", now)])
     if db.execute("SELECT COUNT(*) FROM tasks").fetchone()[0] == 0:
         db.executemany(
             "INSERT INTO tasks (title, priority, done, created_at) VALUES (?,?,?,?)",
@@ -145,8 +148,10 @@ def seed(db):
             "INSERT INTO home_items (kind, name, detail, due_date, done, created_at) VALUES (?,?,?,?,?,?)",
             [("grocery", "Milk", "Low stock — buy 1 litre", "", 0, now),
              ("grocery", "Rice", "About 2 kg left", "", 0, now),
-             ("maintenance", "AC service", "Annual service", "2026-12-15", 0, now),
-             ("renewal", "Wi-Fi bill", "Monthly bill", "2026-12-05", 0, now)])
+             ("maintenance", "AC service", "Annual service",
+              (datetime.now().date() + timedelta(days=10)).isoformat(), 0, now),
+             ("renewal", "Wi-Fi bill", "Monthly bill",
+              (datetime.now().date() + timedelta(days=5)).isoformat(), 0, now)])
     db.commit()
 
 def row_to_dict(row):
