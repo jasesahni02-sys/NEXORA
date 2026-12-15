@@ -13,7 +13,6 @@ What changed vs v1 (starter prototype):
     Travel & Packing, Shopping, Daily Planner, Home Manager, NEXORA Assistant.
 """
 import math
-import os
 import sqlite3
 import uuid
 from datetime import datetime, timedelta
