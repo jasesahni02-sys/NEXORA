@@ -105,7 +105,7 @@ optimised for the web so the file loads quickly.
 4. Build an outfit in Style Studio from saved wardrobe items.
 5. Ask the assistant a keyword question, for example about packing.
 
-## Viva notes
+## Development notes
 
 - One file per commit, each message says what changed and why.
 - `.gitignore` keeps database, uploads, secrets and auto-made files out.
