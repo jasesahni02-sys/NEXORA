@@ -104,3 +104,4 @@ optimised for the web so the file loads quickly.
 3. Log a belonging with "Just put it down", then ask where it is.
 4. Build an outfit in Style Studio from saved wardrobe items.
 5. Ask the assistant a keyword question, for example about packing.
+6.  Demo modules: Dashboard, Quick Scan, Belongings Finder and Style Studio.
