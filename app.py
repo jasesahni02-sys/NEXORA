@@ -234,8 +234,13 @@ def uploaded_file(filename):
 
 @app.get("/health")
 def health():
-    """Simple health check: confirms the Flask app is running."""
-    return jsonify({"status": "ok", "app": "NEXORA"})
+    """Simple health check: confirms the Flask app and database are running."""
+    try:
+        get_db().execute("SELECT 1").fetchone()
+        database = "ok"
+    except Exception:
+        database = "error"
+    return jsonify({"status": "ok", "app": "NEXORA", "database": database})
 
 @app.get("/api/stats")
 def stats():
