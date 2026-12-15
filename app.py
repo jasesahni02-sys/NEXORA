@@ -264,8 +264,7 @@ def list_wardrobe():
             continue
         if col != "all" and d["colour"] != col:
             continue
-        d["image_url"] = d["image_path"] if d["image_path"].startswith("http") \
-            else ("/uploads/" + d["image_path"] if d["image_path"] else "")
+        d["image_url"] = _wardrobe_image(d)
         items.append(d)
     return jsonify(items)
 
