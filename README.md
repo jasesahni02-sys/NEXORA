@@ -96,3 +96,11 @@ optimised for the web so the file loads quickly.
 - Cloud sync for wardrobe photos and belongings history.
 - Better image detection, beyond filename keywords and dominant colour.
 - Mobile-friendly reminders for events, packing and put-back items.
+
+## Demo guide
+
+1. Open the dashboard and check the live counts.
+2. Add a wardrobe item with Quick Scan and review the suggested tag.
+3. Log a belonging with "Just put it down", then ask where it is.
+4. Build an outfit in Style Studio from saved wardrobe items.
+5. Ask the assistant a keyword question, for example about packing.
