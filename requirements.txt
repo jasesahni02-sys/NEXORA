@@ -1,2 +1,4 @@
+# Web framework for the NEXORA server and API routes
 Flask>=3.0,<4.0
+# Image handling for dominant-colour detection in Quick Scan
 Pillow>=10.0
