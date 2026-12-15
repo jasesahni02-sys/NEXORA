@@ -68,3 +68,22 @@ Problem Solving using Python Programming (26CSE1103)
 - Demo wardrobe images are stock photos until you replace them with your own.
 - The Shopping List is session-only; the other modules are backed by SQLite.
 - The assistant uses keyword routing, not ChatGPT.
+
+## Project structure
+
+```text
+NEXORA/
+  app.py                  Main Flask application and API routes
+  nexora.html             Standalone HTML version, opens in a browser
+  requirements.txt        Python libraries needed to run the app
+  templates/index.html    Main page template shown by Flask
+  static/style.css        Colours, spacing and layout
+  static/app.js           Page actions without reloading
+  static/uploads/         Your uploaded photos, kept out of GitHub
+```
+
+## Standalone HTML version
+
+`nexora.html` is a single-file version of NEXORA. Open it directly in a
+browser to see the interface without running Python. Its images are
+optimised for the web so the file loads quickly.
