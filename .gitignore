@@ -5,3 +5,6 @@ __pycache__/
 *.db
 static/uploads/*
 !static/uploads/.gitkeep
+
+# Log files from local runs
+*.log
