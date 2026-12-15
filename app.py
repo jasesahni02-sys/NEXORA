@@ -608,8 +608,10 @@ def add_task():
 @app.post("/api/tasks/<int:task_id>/toggle")
 def toggle_task(task_id):
     db = get_db()
-    db.execute("UPDATE tasks SET done = 1 - done WHERE id=?", (task_id,))
+    cur = db.execute("UPDATE tasks SET done = 1 - done WHERE id=?", (task_id,))
     db.commit()
+    if cur.rowcount == 0:
+        return jsonify(error="Task not found"), 404
     return jsonify(row_to_dict(db.execute(
         "SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()))
 
