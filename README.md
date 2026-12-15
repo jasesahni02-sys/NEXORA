@@ -104,3 +104,10 @@ optimised for the web so the file loads quickly.
 3. Log a belonging with "Just put it down", then ask where it is.
 4. Build an outfit in Style Studio from saved wardrobe items.
 5. Ask the assistant a keyword question, for example about packing.
+
+## Viva notes
+
+- One file per commit, each message says what changed and why.
+- `.gitignore` keeps database, uploads, secrets and auto-made files out.
+- Assistant is keyword-based, detection is filename plus colour, not AI.
+- Branch, pull request and merge show team workflow in GitHub history.
