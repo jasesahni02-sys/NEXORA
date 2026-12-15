@@ -789,6 +789,10 @@ def assistant():
         reply = ("Open Style Studio, choose an occasion, and tap Generate — it now builds the outfit "
                  "from your own saved wardrobe items in the database (top, bottoms, shoes, accessory), "
                  "and only shows stock inspiration if your wardrobe has nothing usable for that look.")
+    elif any(w in message for w in ["shopping", "grocery", "groceries", "buy", "market"]):
+        reply = ("Open the Shopping List to note what to buy, and Home Manager for grocery "
+                 "stock, maintenance and renewals with due dates, so nothing runs out "
+                 "without warning.")
     elif any(w in message for w in ["travel", "pack", "trip", "holiday"]):
         reply = "Open Travel & Packing, enter your trip details, and create a checklist for clothing, footwear, toiletries, chargers and travel documents."
     elif any(w in message for w in ["task", "deadline", "plan my day", "assignment", "schedule"]):
