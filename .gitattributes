@@ -1,0 +1,3 @@
+# Standalone exported HTML with embedded images.
+# Exclude it from GitHub language statistics so the Python project code is represented correctly.
+nexora.html linguist-generated=true
