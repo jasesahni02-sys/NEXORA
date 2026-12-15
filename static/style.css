@@ -151,3 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .lost-checklist{padding-left:20px;color:#575568;line-height:1.9;font-size:12px}
 @media(max-width:850px){.scan-grid{grid-template-columns:repeat(2,1fr)}.smart-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.scan-grid{grid-template-columns:1fr}.predict-row{flex-direction:column}}
+
+/* Text selection and print polish */
+::selection{background:#d9d1f7;color:#2c2850}
+@media print{.sidebar,.topbar,.primary-btn{display:none!important}.main{margin-left:0;width:100%;padding:0}.page{display:block!important}}
