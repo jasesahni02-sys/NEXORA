@@ -240,7 +240,8 @@ def stats():
     db = get_db()
     return jsonify({
         "wardrobe_items": db.execute("SELECT COUNT(*) FROM wardrobe_items").fetchone()[0],
-        "upcoming_events": db.execute("SELECT COUNT(*) FROM events").fetchone()[0],
+        "upcoming_events": db.execute(
+            "SELECT COUNT(*) FROM events WHERE event_date >= date('now')").fetchone()[0],
         "open_tasks": db.execute("SELECT COUNT(*) FROM tasks WHERE done=0").fetchone()[0],
         "belongings": db.execute("SELECT COUNT(*) FROM belongings").fetchone()[0],
     })
