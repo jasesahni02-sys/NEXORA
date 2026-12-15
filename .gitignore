@@ -8,3 +8,9 @@ static/uploads/*
 
 # Log files from local runs
 *.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
