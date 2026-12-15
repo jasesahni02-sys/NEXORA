@@ -49,6 +49,8 @@ Problem Solving using Python Programming (26CSE1103)
    ```
 
 4. Open the local address shown in the terminal in your browser.
+5. Optional check: open `/health` on the same address. It should show
+   `{"status": "ok", "app": "NEXORA"}`.
 
 ## Tech used
 
