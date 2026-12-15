@@ -736,16 +736,20 @@ def add_home():
 @app.post("/api/home/<int:item_id>/toggle")
 def toggle_home(item_id):
     db = get_db()
-    db.execute("UPDATE home_items SET done = 1 - done WHERE id=?", (item_id,))
+    cur = db.execute("UPDATE home_items SET done = 1 - done WHERE id=?", (item_id,))
     db.commit()
+    if cur.rowcount == 0:
+        return jsonify(error="Home item not found"), 404
     return jsonify(row_to_dict(db.execute(
         "SELECT * FROM home_items WHERE id=?", (item_id,)).fetchone()))
 
 @app.delete("/api/home/<int:item_id>")
 def delete_home(item_id):
     db = get_db()
-    db.execute("DELETE FROM home_items WHERE id=?", (item_id,))
+    cur = db.execute("DELETE FROM home_items WHERE id=?", (item_id,))
     db.commit()
+    if cur.rowcount == 0:
+        return jsonify(error="Home item not found"), 404
     return jsonify(deleted=item_id)
 
 # ---------------------------------------------------------- assistant ----
