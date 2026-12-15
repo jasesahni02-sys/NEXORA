@@ -339,7 +339,8 @@ def bulk_save():
             "INSERT INTO wardrobe_items (name, category, colour, description, image_path, created_at)"
             " VALUES (?,?,?,?,?,?)",
             (it["name"].strip(), it.get("category", "Tops"), it.get("colour", "Neutral"),
-             it.get("description", "Added by Quick Scan"), it["image_path"], now_iso()))
+             it.get("description", "Added by Quick Scan"),
+             Path(str(it["image_path"])).name, now_iso()))
         saved += 1
     db.commit()
     return jsonify(saved=saved, total=len(items))
