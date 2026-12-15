@@ -90,6 +90,38 @@ NEXORA/
 browser to see the interface without running Python. Its images are
 optimised for the web so the file loads quickly.
 
+## API reference
+
+| Route | Method | What it does |
+| --- | --- | --- |
+| `/health` | GET | App and database status |
+| `/api/stats` | GET | Dashboard counts |
+| `/api/wardrobe` | GET / POST | List (search, category, colour) / add an item |
+| `/api/wardrobe/<id>` | DELETE | Remove an item |
+| `/api/wardrobe/bulk-upload` | POST | Quick Scan: auto-tag many photos |
+| `/api/wardrobe/bulk-save` | POST | Save a reviewed Quick Scan batch |
+| `/api/belongings` | GET / POST | List / add belongings |
+| `/api/belongings/log` | POST | One-tap "Just put it down" log |
+| `/api/belongings/suggest` | GET | Top 3 likely places for an item |
+| `/api/belongings/lost` | POST | Lost Mode places and checklist |
+| `/api/belongings/timeline` | GET | Recent belonging sightings |
+| `/api/belongings/reminders` | GET | Put-back reminders |
+| `/api/events` | GET / POST | List / add events |
+| `/api/tasks` | GET / POST | List / add planner tasks |
+| `/api/tasks/<id>/toggle` | POST | Mark a task done or not done |
+| `/api/style/outfit` | GET | Build an outfit from your wardrobe |
+| `/api/home` | GET / POST | Home Manager lists |
+| `/api/assistant` | POST | Keyword-based assistant reply |
+
+## Running the tests
+
+```bash
+python -m pytest tests/test_nexora.py
+```
+
+The tests cover the health route, dashboard stats, Quick Scan category
+detection and assistant keyword routing, without needing a browser.
+
 ## Future work
 
 - Login and multi-user support, so each person has their own workspace.
