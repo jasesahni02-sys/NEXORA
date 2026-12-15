@@ -214,8 +214,6 @@ def auto_tag(filename, saved_path):
     confidence = round((cat_conf + col_conf) / 2, 2)
     base = Path(filename).stem.replace("_", " ").replace("-", " ").strip() or category
     name = f"{colour} {category.lower().rstrip('s')}" if cat_conf >= 0.85 else base.title()
-    if cat_conf >= 0.85:
-        name = f"{colour} {category.lower().rstrip('s')}"
     return {"name": name, "category": category, "colour": colour,
             "confidence": confidence}
 
