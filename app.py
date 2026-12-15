@@ -33,6 +33,7 @@ app.config["MAX_CONTENT_LENGTH"] = 64 * 1024 * 1024  # 64 MB per bulk upload
 
 # ---------------------------------------------------------------- DB ----
 def get_db():
+    """Return the SQLite connection for this request, creating it once."""
     if "db" not in g:
         g.db = sqlite3.connect(DB_PATH)
         g.db.row_factory = sqlite3.Row
@@ -45,6 +46,7 @@ def close_db(_exc=None):
         db.close()
 
 def init_db():
+    """Create all tables if they do not exist and seed starter data."""
     db = sqlite3.connect(DB_PATH)
     db.executescript("""
     CREATE TABLE IF NOT EXISTS wardrobe_items (
